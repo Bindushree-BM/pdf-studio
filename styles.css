@@ -1,0 +1,144 @@
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --glass-bg: rgba(13, 110, 253, 0.9);
+    --hover-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+[data-bs-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #f8f9fa;
+    --card-bg: #1e1e1e;
+    --glass-bg: rgba(33, 37, 41, 0.9);
+    --hover-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Navbar */
+.glass-navbar {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cards & Hover Effects */
+.card {
+    background-color: var(--card-bg);
+    border-color: rgba(255,255,255,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow) !important;
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+}
+
+.action-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Custom Text Colors */
+.text-muted-custom {
+    color: #6c757d;
+}
+[data-bs-theme="dark"] .text-muted-custom {
+    color: #adb5bd;
+}
+
+/* Features Section */
+.bg-light-custom {
+    background-color: rgba(0,0,0,0.02);
+}
+[data-bs-theme="dark"] .bg-light-custom {
+    background-color: rgba(255,255,255,0.02);
+}
+
+.feature-item {
+    background-color: var(--card-bg) !important;
+    transition: background-color 0.3s ease;
+}
+
+/* Drag and Drop Zone */
+.dropzone {
+    border: 2px dashed #6c757d;
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    background-color: var(--card-bg);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.dropzone:hover, .dropzone.dragover {
+    border-color: var(--primary-color);
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+[data-bs-theme="dark"] .dropzone:hover, [data-bs-theme="dark"] .dropzone.dragover {
+    background-color: rgba(13, 110, 253, 0.1);
+}
+
+/* File List styling */
+.list-group-item {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: rgba(0,0,0,0.125);
+    transition: background-color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .list-group-item {
+    border-color: rgba(255,255,255,0.125);
+}
+
+.sortable-ghost {
+    opacity: 0.4;
+}
+
+.handle {
+    cursor: grab;
+}
+.handle:active {
+    cursor: grabbing;
+}
+
+/* Loading Overlay */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
